@@ -1,0 +1,3 @@
+pagerank_mpi
+*.o
+*.out
