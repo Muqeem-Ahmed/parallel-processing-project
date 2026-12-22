@@ -1,0 +1,18 @@
+# Edge cases: comments, blank lines, duplicates, a self-loop, tabs, an inline
+# comment, an isolated vertex (5, an unused ID below the maximum), a vertex
+# with no in-links (3 and 6), a dead end (4) and six malformed lines that are skipped.
+
+   # indented comment
+0 1
+0 1        # duplicate edge
+1 1        # self-loop
+1 2
+2	0
+3 4  # inline comment
+1 abc
+-1 2
+2
+1 2 3
+4 2.5
+99999999999 1
+6 2

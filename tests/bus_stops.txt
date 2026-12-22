@@ -1,0 +1,11 @@
+# Lecture 29 activity: buses between five stops, d = 0.85.
+# Vertex IDs are 0-based: 0 = S1, 1 = S2, 2 = S3, 3 = S4, 4 = S5.
+# (1-based IDs would create an extra isolated vertex 0 and change the result.)
+0 1     # S1 -> S2
+0 2     # S1 -> S3
+1 2     # S2 -> S3
+2 3     # S3 -> S4
+2 4     # S3 -> S5
+3 0     # S4 -> S1
+4 2     # S5 -> S3
+4 3     # S5 -> S4
