@@ -1,0 +1,9 @@
+# Hostfile for ./run.sh cluster (Open MPI format: one machine per line).
+# Replace REPLACE_ME_* with the real host names or IP addresses of two or more
+# networked machines, and set slots to each machine's core count.
+#
+# Every machine needs: the same MPI implementation, passwordless SSH from the
+# launching machine, and ./parallel at the same path (shared folder or copied).
+# For MPICH, write "host:slots" instead of "host slots=N".
+REPLACE_ME_node1 slots=4
+REPLACE_ME_node2 slots=4

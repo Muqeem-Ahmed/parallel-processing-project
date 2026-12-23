@@ -1,3 +1,8 @@
-pagerank_mpi
+# build outputs
+serial
+parallel
+*.exe
 *.o
 *.out
+# temporary rank files written during timing runs
+logs/*.tmp

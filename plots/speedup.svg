@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>(a) Speedup vs processes</title>
+<rect width="680" height="440" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">(a) Speedup vs processes</text>
+<text x="16.0" y="45.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="auto">Nothing in this figure is a measurement.</text>
+<rect x="40" y="70" width="600" height="310" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+<text x="340.0" y="208.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="600" dominant-baseline="auto">PLACEHOLDER: no measured data</text>
+<text x="340.0" y="234.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">results.csv has no strong-scaling (size 3,000,000) rows yet.</text>
+<text x="340.0" y="254.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">Run ./run.sh on a machine with MPI to measure them.</text>
+</svg>
