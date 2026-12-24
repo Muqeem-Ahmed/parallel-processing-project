@@ -1,0 +1,258 @@
+== build
+$ gcc -O3 -std=c11 -Wall -Wextra -o serial src/serial.c -lm
+$ mpicc -O3 -std=c11 -Wall -Wextra -o parallel src/parallel.c -lm
+== correctness check (process counts: 1 2 4 8)
+=== 1 process(es) ===
+  PASS  bus stops: MATCH and exact values
+  PASS  bus stops: S3 (vertex 2) ranks first
+  PASS  spider trap: MATCH and slide values
+  PASS  dead ends (remove): MATCH and slide values
+  PASS  dead ends (redistribute): MATCH, sums to 1
+  PASS  edge cases: MATCH and counts
+  PASS  edge cases: --strict stops at line 12
+  PASS  CRLF + BOM input: MATCH, same as LF
+  PASS  empty graph: rejected
+  PASS  4 isolated vertices: MATCH, 1/4 each
+  PASS  acyclic graph in remove mode: rejected
+  PASS  generated graph (redistribute): MATCH
+  PASS  generated graph (remove): MATCH
+  PASS  generated graph: same ranks as ./serial (within 1e-6)
+=== 2 process(es) ===
+  PASS  bus stops: MATCH and exact values
+  PASS  bus stops: S3 (vertex 2) ranks first
+  PASS  spider trap: MATCH and slide values
+  PASS  dead ends (remove): MATCH and slide values
+  PASS  dead ends (redistribute): MATCH, sums to 1
+  PASS  edge cases: MATCH and counts
+  PASS  edge cases: --strict stops at line 12
+  PASS  CRLF + BOM input: MATCH, same as LF
+  PASS  empty graph: rejected
+  PASS  4 isolated vertices: MATCH, 1/4 each
+  PASS  acyclic graph in remove mode: rejected
+  PASS  generated graph (redistribute): MATCH
+  PASS  generated graph (remove): MATCH
+  PASS  generated graph: same ranks as ./serial (within 1e-6)
+  PASS  generated graph: same ranks as 1 process
+=== 4 process(es) ===
+  PASS  bus stops: MATCH and exact values
+  PASS  bus stops: S3 (vertex 2) ranks first
+  PASS  spider trap: MATCH and slide values
+  PASS  dead ends (remove): MATCH and slide values
+  PASS  dead ends (redistribute): MATCH, sums to 1
+  PASS  edge cases: MATCH and counts
+  PASS  edge cases: --strict stops at line 12
+  PASS  CRLF + BOM input: MATCH, same as LF
+  PASS  empty graph: rejected
+  PASS  4 isolated vertices: MATCH, 1/4 each
+  PASS  acyclic graph in remove mode: rejected
+  PASS  generated graph (redistribute): MATCH
+  PASS  generated graph (remove): MATCH
+  PASS  generated graph: same ranks as ./serial (within 1e-6)
+  PASS  generated graph: same ranks as 1 process
+=== 8 process(es) ===
+  PASS  bus stops: MATCH and exact values
+  PASS  bus stops: S3 (vertex 2) ranks first
+  PASS  spider trap: MATCH and slide values
+  PASS  dead ends (remove): MATCH and slide values
+  PASS  dead ends (redistribute): MATCH, sums to 1
+  PASS  edge cases: MATCH and counts
+  PASS  edge cases: --strict stops at line 12
+  PASS  CRLF + BOM input: MATCH, same as LF
+  PASS  empty graph: rejected
+  PASS  4 isolated vertices: MATCH, 1/4 each
+  PASS  acyclic graph in remove mode: rejected
+  PASS  generated graph (redistribute): MATCH
+  PASS  generated graph (remove): MATCH
+  PASS  generated graph: same ranks as ./serial (within 1e-6)
+  PASS  generated graph: same ranks as 1 process
+=== more processes than vertices ===
+  PASS  8 processes, 6 vertices: MATCH
+=== invalid arguments ===
+  PASS  rejects: '--generate 0'
+  PASS  rejects: '--generate 10 --damping 0'
+  PASS  rejects: '--generate 10 --damping 1.5'
+  PASS  rejects: '--generate 10 --tol -1'
+  PASS  rejects: '--generate 10 --seed -1'
+  PASS  rejects: '--generate 10 --dead-ends drop'
+  PASS  rejects: '--generate 10 --max-iter'
+  PASS  rejects: '--input a --generate 5'
+  PASS  rejects: '--generate 10 --vertices 3'
+  PASS  rejects: '--bogus'
+  PASS  rejects: ''
+  PASS  missing input file
+
+72 passed, 0 failed
+-- generated graph, 200000 vertices, 1 process(es):
+PageRank (MPI)
+  Vertices        : 200000
+  Edges           : 1567960 (40 duplicates removed)
+  Self-loops      : 0
+  Dangling nodes  : 4000
+  No in-links     : 84 (isolated: 1)
+  MPI processes   : 1 on 1 machine(s): sandbox x1
+  Edges per rank  : min 1567960, max 1567960
+  Dead ends       : redistributed over all vertices
+  Damping         : 0.8500
+  Iterations      : 15 / 100 (converged)
+  Final L1 diff   : 9.959638e-09
+  Sum of ranks    : 1.00000000
+  Time (slowest)  : 0.082645 s compute+communication (build 0.037147 s, iterate 0.045498 s)
+  File I/O        : read 0.010551 s, write 0.000000 s (not included above)
+  Load balance    : compute min 0.080161 / max 0.080161 s, communication min 0.002484 / max 0.002484 s
+
+Correctness check vs serial (same input and options, computed again on process 0):
+  Serial iterations : 15 (parallel: 15)
+  Max |parallel - serial| = 0.000e+00 at vertex 0 (tolerance 1e-06, 200000 vertices compared)
+RESULT: MATCH
+TIMING parallel total=0.082645 build=0.037147 iterate=0.045498 io_read=0.010551 io_write=0.000000 procs=1 machines=1 iters=15 n=200000 edges=1567960
+LOAD compute_min=0.080161 compute_max=0.080161 compute_avg=0.080161 comm_min=0.002484 comm_max=0.002484 comm_avg=0.002484 edges_min=1567960 edges_max=1567960
+-- generated graph, 200000 vertices, 2 process(es):
+PageRank (MPI)
+  Vertices        : 200000
+  Edges           : 1567960 (40 duplicates removed)
+  Self-loops      : 0
+  Dangling nodes  : 4000
+  No in-links     : 84 (isolated: 1)
+  MPI processes   : 2 on 1 machine(s): sandbox x2
+  Edges per rank  : min 783673, max 784287
+  Dead ends       : redistributed over all vertices
+  Damping         : 0.8500
+  Iterations      : 15 / 100 (converged)
+  Final L1 diff   : 9.959638e-09
+  Sum of ranks    : 1.00000000
+  Time (slowest)  : 0.060028 s compute+communication (build 0.027589 s, iterate 0.032583 s)
+  File I/O        : read 0.015528 s, write 0.000000 s (not included above)
+  Load balance    : compute min 0.049627 / max 0.052965 s, communication min 0.007063 / max 0.010400 s
+
+Correctness check vs serial (same input and options, computed again on process 0):
+  Serial iterations : 15 (parallel: 15)
+  Max |parallel - serial| = 6.776e-21 at vertex 116604 (tolerance 1e-06, 200000 vertices compared)
+RESULT: MATCH
+TIMING parallel total=0.060028 build=0.027589 iterate=0.032583 io_read=0.015528 io_write=0.000000 procs=2 machines=1 iters=15 n=200000 edges=1567960
+LOAD compute_min=0.049627 compute_max=0.052965 compute_avg=0.051296 comm_min=0.007063 comm_max=0.010400 comm_avg=0.008732 edges_min=783673 edges_max=784287
+-- generated graph, 200000 vertices, 4 process(es):
+PageRank (MPI)
+  Vertices        : 200000
+  Edges           : 1567960 (40 duplicates removed)
+  Self-loops      : 0
+  Dangling nodes  : 4000
+  No in-links     : 84 (isolated: 1)
+  MPI processes   : 4 on 1 machine(s): sandbox x4
+  Edges per rank  : min 391565, max 392722
+  Dead ends       : redistributed over all vertices
+  Damping         : 0.8500
+  Iterations      : 15 / 100 (converged)
+  Final L1 diff   : 9.959638e-09
+  Sum of ranks    : 1.00000000
+  Time (slowest)  : 0.047443 s compute+communication (build 0.020208 s, iterate 0.027354 s)
+  File I/O        : read 0.018692 s, write 0.000000 s (not included above)
+  Load balance    : compute min 0.026700 / max 0.032703 s, communication min 0.014740 / max 0.020595 s
+
+Correctness check vs serial (same input and options, computed again on process 0):
+  Serial iterations : 15 (parallel: 15)
+  Max |parallel - serial| = 5.082e-21 at vertex 146671 (tolerance 1e-06, 200000 vertices compared)
+RESULT: MATCH
+TIMING parallel total=0.047443 build=0.020208 iterate=0.027354 io_read=0.018692 io_write=0.000000 procs=4 machines=1 iters=15 n=200000 edges=1567960
+LOAD compute_min=0.026700 compute_max=0.032703 compute_avg=0.029684 comm_min=0.014740 comm_max=0.020595 comm_avg=0.017665 edges_min=391565 edges_max=392722
+-- generated graph, 200000 vertices, 8 process(es):
+PageRank (MPI)
+  Vertices        : 200000
+  Edges           : 1567960 (40 duplicates removed)
+  Self-loops      : 0
+  Dangling nodes  : 4000
+  No in-links     : 84 (isolated: 1)
+  MPI processes   : 8 on 1 machine(s): sandbox x8
+  Edges per rank  : min 194988, max 196771
+  Dead ends       : redistributed over all vertices
+  Damping         : 0.8500
+  Iterations      : 15 / 100 (converged)
+  Final L1 diff   : 9.959638e-09
+  Sum of ranks    : 1.00000000
+  Time (slowest)  : 0.057251 s compute+communication (build 0.014313 s, iterate 0.043111 s)
+  File I/O        : read 0.017351 s, write 0.000000 s (not included above)
+  Load balance    : compute min 0.023058 / max 0.040633 s, communication min 0.016471 / max 0.033580 s
+
+Correctness check vs serial (same input and options, computed again on process 0):
+  Serial iterations : 15 (parallel: 15)
+  Max |parallel - serial| = 5.082e-21 at vertex 2852 (tolerance 1e-06, 200000 vertices compared)
+RESULT: MATCH
+TIMING parallel total=0.057251 build=0.014313 iterate=0.043111 io_read=0.017351 io_write=0.000000 procs=8 machines=1 iters=15 n=200000 edges=1567960
+LOAD compute_min=0.023058 compute_max=0.040633 compute_avg=0.031585 comm_min=0.016471 comm_max=0.033580 comm_avg=0.025259 edges_min=194988 edges_max=196771
+== strong scaling: N=3000000, p in {1 2 4 8}, 3 reps, 50 iterations
+serial n=3000000 rep=1 TIMING serial compute=9.095643 io_read=0.217629 io_write=0.773731 iters=50 n=3000000 edges=23519959
+serial n=3000000 rep=2 TIMING serial compute=8.997346 io_read=0.166673 io_write=0.758172 iters=50 n=3000000 edges=23519959
+serial n=3000000 rep=3 TIMING serial compute=9.098180 io_read=0.177456 io_write=0.783107 iters=50 n=3000000 edges=23519959
+   serial median: 9.095643 s
+strong n=3000000 np=1 rep=1 TIMING parallel total=9.539885 build=1.588899 iterate=7.950986 io_read=0.160967 io_write=0.769187 procs=1 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=1 rep=1 LOAD compute_min=9.388434 compute_max=9.388434 compute_avg=9.388434 comm_min=0.151451 comm_max=0.151451 comm_avg=0.151451 edges_min=23519959 edges_max=23519959
+strong n=3000000 np=1 rep=2 TIMING parallel total=9.326490 build=1.283961 iterate=8.042529 io_read=0.152622 io_write=0.784597 procs=1 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=1 rep=2 LOAD compute_min=9.180029 compute_max=9.180029 compute_avg=9.180029 comm_min=0.146461 comm_max=0.146461 comm_avg=0.146461 edges_min=23519959 edges_max=23519959
+strong n=3000000 np=1 rep=3 TIMING parallel total=9.894544 build=1.287967 iterate=8.606577 io_read=0.155001 io_write=0.809389 procs=1 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=1 rep=3 LOAD compute_min=9.728718 compute_max=9.728718 compute_avg=9.728718 comm_min=0.165826 comm_max=0.165826 comm_avg=0.165826 edges_min=23519959 edges_max=23519959
+3000000,1,1,9.095643,9.539885,0.9534,0.9534
+strong n=3000000 np=2 rep=1 TIMING parallel total=6.953508 build=0.897552 iterate=6.056235 io_read=0.231914 io_write=0.772090 procs=2 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=2 rep=1 LOAD compute_min=6.490277 compute_max=6.537567 compute_avg=6.513922 comm_min=0.415941 comm_max=0.463230 comm_avg=0.439586 edges_min=11758020 edges_max=11761939
+strong n=3000000 np=2 rep=2 TIMING parallel total=6.937691 build=0.874035 iterate=6.064453 io_read=0.222500 io_write=0.820033 procs=2 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=2 rep=2 LOAD compute_min=6.487432 compute_max=6.522235 compute_avg=6.504834 comm_min=0.415446 comm_max=0.450259 comm_avg=0.432852 edges_min=11758020 edges_max=11761939
+strong n=3000000 np=2 rep=3 TIMING parallel total=7.646865 build=0.868717 iterate=6.778459 io_read=0.231529 io_write=0.862135 procs=2 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=2 rep=3 LOAD compute_min=7.186800 compute_max=7.200435 compute_avg=7.193618 comm_min=0.446429 comm_max=0.460062 comm_avg=0.453246 edges_min=11758020 edges_max=11761939
+3000000,2,1,9.095643,6.953508,1.3081,0.6540
+strong n=3000000 np=4 rep=1 TIMING parallel total=6.879341 build=0.775654 iterate=6.103920 io_read=0.306490 io_write=0.894608 procs=4 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=4 rep=1 LOAD compute_min=5.159499 compute_max=5.722606 compute_avg=5.430702 comm_min=1.151308 comm_max=1.719843 comm_avg=1.444604 edges_min=5876785 edges_max=5881235
+strong n=3000000 np=4 rep=2 TIMING parallel total=6.427538 build=0.712876 iterate=5.715295 io_read=0.288138 io_write=0.920468 procs=4 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=4 rep=2 LOAD compute_min=4.961133 compute_max=5.276346 compute_avg=5.158035 comm_min=1.139120 comm_max=1.466402 comm_avg=1.264953 edges_min=5876785 edges_max=5881235
+strong n=3000000 np=4 rep=3 TIMING parallel total=7.102406 build=0.690950 iterate=6.411745 io_read=0.299411 io_write=0.901103 procs=4 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=4 rep=3 LOAD compute_min=5.454795 compute_max=5.934046 compute_avg=5.662536 comm_min=1.163187 comm_max=1.647611 comm_avg=1.436090 edges_min=5876785 edges_max=5881235
+3000000,4,1,9.095643,6.879341,1.3222,0.3305
+strong n=3000000 np=8 rep=1 TIMING parallel total=8.577978 build=1.040892 iterate=7.540380 io_read=0.348208 io_write=1.296998 procs=8 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=8 rep=1 LOAD compute_min=6.114548 compute_max=6.434488 compute_avg=6.321693 comm_min=2.143175 comm_max=2.446660 comm_avg=2.247455 edges_min=2937545 edges_max=2943690
+strong n=3000000 np=8 rep=2 TIMING parallel total=7.127848 build=0.895831 iterate=6.233418 io_read=0.442096 io_write=1.012286 procs=8 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=8 rep=2 LOAD compute_min=5.007557 compute_max=5.176116 compute_avg=5.103428 comm_min=1.951732 comm_max=2.117573 comm_avg=2.016971 edges_min=2937545 edges_max=2943690
+strong n=3000000 np=8 rep=3 TIMING parallel total=6.988543 build=0.731308 iterate=6.258267 io_read=0.346549 io_write=1.185720 procs=8 machines=1 iters=50 n=3000000 edges=23519959
+strong n=3000000 np=8 rep=3 LOAD compute_min=4.686993 compute_max=4.996001 compute_avg=4.880782 comm_min=1.986423 comm_max=2.295954 comm_avg=2.100261 edges_min=2937545 edges_max=2943690
+3000000,8,1,9.095643,7.127848,1.2761,0.1595
+== weak scaling: N=500000 x p, p in {1 2 4 8}
+serial n=500000 rep=1 TIMING serial compute=0.515788 io_read=0.026030 io_write=0.124480 iters=50 n=500000 edges=3919968
+serial n=500000 rep=2 TIMING serial compute=0.553332 io_read=0.026147 io_write=0.125138 iters=50 n=500000 edges=3919968
+serial n=500000 rep=3 TIMING serial compute=0.520749 io_read=0.025971 io_write=0.132864 iters=50 n=500000 edges=3919968
+weak n=500000 np=1 rep=1 TIMING parallel total=0.531168 build=0.131679 iterate=0.399489 io_read=0.034596 io_write=0.124700 procs=1 machines=1 iters=50 n=500000 edges=3919968
+weak n=500000 np=1 rep=1 LOAD compute_min=0.515688 compute_max=0.515688 compute_avg=0.515688 comm_min=0.015480 comm_max=0.015480 comm_avg=0.015480 edges_min=3919968 edges_max=3919968
+weak n=500000 np=1 rep=2 TIMING parallel total=0.455208 build=0.107482 iterate=0.347726 io_read=0.026097 io_write=0.128174 procs=1 machines=1 iters=50 n=500000 edges=3919968
+weak n=500000 np=1 rep=2 LOAD compute_min=0.441617 compute_max=0.441617 compute_avg=0.441617 comm_min=0.013591 comm_max=0.013591 comm_avg=0.013591 edges_min=3919968 edges_max=3919968
+weak n=500000 np=1 rep=3 TIMING parallel total=0.525813 build=0.114978 iterate=0.410834 io_read=0.027729 io_write=0.145107 procs=1 machines=1 iters=50 n=500000 edges=3919968
+weak n=500000 np=1 rep=3 LOAD compute_min=0.507568 compute_max=0.507568 compute_avg=0.507568 comm_min=0.018245 comm_max=0.018245 comm_avg=0.018245 edges_min=3919968 edges_max=3919968
+500000,1,1,0.520749,0.525813,0.9904,0.9904
+serial n=1000000 rep=1 TIMING serial compute=1.339174 io_read=0.051159 io_write=0.238397 iters=50 n=1000000 edges=7839964
+serial n=1000000 rep=2 TIMING serial compute=1.672446 io_read=0.050466 io_write=0.301387 iters=50 n=1000000 edges=7839964
+serial n=1000000 rep=3 TIMING serial compute=1.534121 io_read=0.052959 io_write=0.300141 iters=50 n=1000000 edges=7839964
+weak n=1000000 np=2 rep=1 TIMING parallel total=2.275457 build=0.178052 iterate=2.097617 io_read=0.085389 io_write=0.280396 procs=2 machines=1 iters=50 n=1000000 edges=7839964
+weak n=1000000 np=2 rep=1 LOAD compute_min=2.011938 compute_max=2.144594 compute_avg=2.078266 comm_min=0.130862 comm_max=0.263519 comm_avg=0.197190 edges_min=3917348 edges_max=3922616
+weak n=1000000 np=2 rep=2 TIMING parallel total=1.602882 build=0.207350 iterate=1.395745 io_read=0.089944 io_write=0.274847 procs=2 machines=1 iters=50 n=1000000 edges=7839964
+weak n=1000000 np=2 rep=2 LOAD compute_min=1.383401 compute_max=1.499729 compute_avg=1.441565 comm_min=0.103150 comm_max=0.219481 comm_avg=0.161316 edges_min=3917348 edges_max=3922616
+weak n=1000000 np=2 rep=3 TIMING parallel total=1.487709 build=0.168009 iterate=1.319795 io_read=0.079639 io_write=0.286441 procs=2 machines=1 iters=50 n=1000000 edges=7839964
+weak n=1000000 np=2 rep=3 LOAD compute_min=1.365522 compute_max=1.380993 compute_avg=1.373257 comm_min=0.106716 comm_max=0.122186 comm_avg=0.114451 edges_min=3917348 edges_max=3922616
+1000000,2,1,1.534121,1.602882,0.9571,0.4786
+serial n=2000000 rep=1 TIMING serial compute=5.293390 io_read=0.108762 io_write=0.525551 iters=50 n=2000000 edges=15679969
+serial n=2000000 rep=2 TIMING serial compute=6.078873 io_read=0.101068 io_write=0.615685 iters=50 n=2000000 edges=15679969
+serial n=2000000 rep=3 TIMING serial compute=5.432840 io_read=0.138826 io_write=0.549802 iters=50 n=2000000 edges=15679969
+weak n=2000000 np=4 rep=1 TIMING parallel total=4.268075 build=0.346918 iterate=3.921193 io_read=0.217330 io_write=0.601371 procs=4 machines=1 iters=50 n=2000000 edges=15679969
+weak n=2000000 np=4 rep=1 LOAD compute_min=3.095399 compute_max=3.593687 compute_avg=3.306859 comm_min=0.673083 comm_max=1.170431 comm_avg=0.960327 edges_min=3915847 edges_max=3922933
+weak n=2000000 np=4 rep=2 TIMING parallel total=4.390121 build=0.448130 iterate=3.943221 io_read=0.206580 io_write=0.611384 procs=4 machines=1 iters=50 n=2000000 edges=15679969
+weak n=2000000 np=4 rep=2 LOAD compute_min=2.708122 compute_max=3.825182 compute_avg=3.292323 comm_min=0.564939 comm_max=1.679718 comm_avg=1.096940 edges_min=3915847 edges_max=3922933
+weak n=2000000 np=4 rep=3 TIMING parallel total=4.068387 build=0.340617 iterate=3.728463 io_read=0.197746 io_write=0.611997 procs=4 machines=1 iters=50 n=2000000 edges=15679969
+weak n=2000000 np=4 rep=3 LOAD compute_min=3.055047 compute_max=3.392145 compute_avg=3.198217 comm_min=0.674362 comm_max=1.013331 comm_avg=0.869444 edges_min=3915847 edges_max=3922933
+2000000,4,1,5.432840,4.268075,1.2729,0.3182
+serial n=4000000 rep=1 TIMING serial compute=22.477160 io_read=0.184017 io_write=1.275361 iters=50 n=4000000 edges=31359982
+serial n=4000000 rep=2 TIMING serial compute=21.862532 io_read=0.239112 io_write=3.308017 iters=50 n=4000000 edges=31359982
+serial n=4000000 rep=3 TIMING serial compute=19.554899 io_read=2.013687 io_write=2.785053 iters=50 n=4000000 edges=31359982
+weak n=4000000 np=8 rep=1 TIMING parallel total=12.735161 build=1.472883 iterate=11.264144 io_read=0.678426 io_write=1.693614 procs=8 machines=1 iters=50 n=4000000 edges=31359982
+weak n=4000000 np=8 rep=1 LOAD compute_min=9.039071 compute_max=9.479978 compute_avg=9.319745 comm_min=3.232273 comm_max=3.696089 comm_avg=3.402611 edges_min=3913503 edges_max=3924840
+weak n=4000000 np=8 rep=2 TIMING parallel total=10.368893 build=1.096132 iterate=9.274011 io_read=0.464686 io_write=1.765925 procs=8 machines=1 iters=50 n=4000000 edges=31359982
+weak n=4000000 np=8 rep=2 LOAD compute_min=7.562101 compute_max=7.954240 compute_avg=7.789142 comm_min=2.385330 comm_max=2.782774 comm_avg=2.566821 edges_min=3913503 edges_max=3924840
+weak n=4000000 np=8 rep=3 TIMING parallel total=10.040521 build=1.200854 iterate=8.840479 io_read=0.470614 io_write=2.145812 procs=8 machines=1 iters=50 n=4000000 edges=31359982
+weak n=4000000 np=8 rep=3 LOAD compute_min=7.344397 compute_max=7.507602 compute_avg=7.433121 comm_min=2.506828 comm_max=2.691596 comm_avg=2.596055 edges_min=3913503 edges_max=3924840
+4000000,8,1,21.862532,10.368893,2.1085,0.2636
+== wrote results.csv
+== plots
+plot.py: wrote plots/speedup.svg, plots/efficiency.svg, plots/scaling.svg (4 strong rows, 4 weak rows)
+== done (log: logs/run_20261224_220801.log)

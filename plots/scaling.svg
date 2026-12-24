@@ -1,10 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>(c) Strong vs weak scaling</title>
-<rect width="680" height="440" fill="#ffffff"/>
+<rect width="900" height="450" fill="#ffffff"/>
 <text x="16.0" y="26.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">(c) Strong vs weak scaling</text>
-<text x="16.0" y="45.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="auto">Nothing in this figure is a measurement.</text>
-<rect x="40" y="70" width="600" height="310" fill="none" stroke="#bdbdbd" stroke-width="1"/>
-<text x="340.0" y="208.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="600" dominant-baseline="auto">PLACEHOLDER: no measured data</text>
-<text x="340.0" y="234.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">results.csv has no strong and weak-scaling rows yet.</text>
-<text x="340.0" y="254.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">Run ./run.sh on a machine with MPI to measure them.</text>
+<text x="16.0" y="45.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="auto">Single-machine runs; same iteration count for every size</text>
+<line x1="66" y1="372.0" x2="368.0" y2="372.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="372.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="66" y1="313.2" x2="368.0" y2="313.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="313.2" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">2.5</text>
+<line x1="66" y1="254.4" x2="368.0" y2="254.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="254.4" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">5</text>
+<line x1="66" y1="195.6" x2="368.0" y2="195.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="195.6" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">7.5</text>
+<line x1="66" y1="136.8" x2="368.0" y2="136.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="136.8" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">10</text>
+<line x1="66" y1="78.0" x2="368.0" y2="78.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="58.0" y="78.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">12</text>
+<line x1="66" y1="372" x2="368.0" y2="372" stroke="#bdbdbd" stroke-width="1"/>
+<text x="79.7" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<text x="118.9" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<text x="197.4" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<text x="354.3" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<text x="217.0" y="412.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">Processes (p)</text>
+<text x="20" y="225.0" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 20 225.0)">Parallel time (s)</text>
+<text x="66.0" y="68.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">Time per run</text>
+<path d="M79.7,147.6 L118.9,208.5 L197.4,210.2 L354.3,204.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="79.7" cy="147.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="118.9" cy="208.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="197.4" cy="210.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.3" cy="204.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M79.7,359.6 L118.9,334.3 L197.4,271.6 L354.3,128.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="79.7" cy="359.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="118.9" cy="334.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="197.4" cy="271.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="354.3" cy="128.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="376.0" y="128.1" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">weak</text>
+<text x="376.0" y="204.4" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">strong</text>
+<line x1="488.0" y1="372.0" x2="790.0" y2="372.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="372.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0</text>
+<line x1="488.0" y1="313.2" x2="790.0" y2="313.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="313.2" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0.25</text>
+<line x1="488.0" y1="254.4" x2="790.0" y2="254.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="254.4" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0.5</text>
+<line x1="488.0" y1="195.6" x2="790.0" y2="195.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="195.6" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">0.75</text>
+<line x1="488.0" y1="136.8" x2="790.0" y2="136.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="136.8" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">1</text>
+<line x1="488.0" y1="78.0" x2="790.0" y2="78.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="480.0" y="78.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal" dominant-baseline="middle">1.2</text>
+<line x1="488.0" y1="372" x2="790.0" y2="372" stroke="#bdbdbd" stroke-width="1"/>
+<text x="501.7" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">1</text>
+<text x="540.9" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">2</text>
+<text x="619.4" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">4</text>
+<text x="776.3" y="390.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">8</text>
+<text x="639.0" y="412.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" dominant-baseline="auto">Processes (p)</text>
+<text x="442.0" y="225.0" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 442.0 225.0)">Efficiency</text>
+<text x="488.0" y="68.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" dominant-baseline="auto">Efficiency (ideal = 1)</text>
+<path d="M501.7,136.8 L540.9,136.8 L619.4,136.8 L776.3,136.8" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M501.7,147.8 L540.9,218.2 L619.4,294.3 L776.3,334.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="501.7" cy="147.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="540.9" cy="218.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="619.4" cy="294.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="776.3" cy="334.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M501.7,136.8 L540.9,294.8 L619.4,343.0 L776.3,360.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="501.7" cy="136.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="540.9" cy="294.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="619.4" cy="343.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="776.3" cy="360.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="798.0" y="136.8" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">ideal</text>
+<text x="798.0" y="334.5" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">strong (0.16)</text>
+<text x="798.0" y="360.1" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">weak (0.05)</text>
+<line x1="396" y1="26" x2="418" y2="26" stroke="#257de0" stroke-width="2"/>
+<circle cx="407" cy="26" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="424.0" y="26.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">strong: N = 3,000,000</text>
+<line x1="597.2" y1="26" x2="619.2" y2="26" stroke="#f47230" stroke-width="2"/>
+<circle cx="608.2" cy="26" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="625.2" y="26.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">weak: N = 500,000 x p</text>
+<line x1="798.4000000000001" y1="26" x2="820.4000000000001" y2="26" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="826.4" y="26.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" dominant-baseline="middle">ideal</text>
+<text x="16.0" y="440.0" font-size="10" fill="#666666" text-anchor="start" font-weight="normal" dominant-baseline="auto">Source: results.csv (median of repeated runs)</text>
 </svg>
